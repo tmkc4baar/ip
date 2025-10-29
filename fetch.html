@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch Random Images Example</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f5f6fa;
+      text-align: center;
+      margin: 30px;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #image-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 25px;
+      gap: 15px;
+    }
+    img {
+      width: 250px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s;
+    }
+    img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h2>🎨 Fetch Random Images using Fetch API</h2>
+  <p>Click the button below to get a fresh set of images every time!</p>
+  <button id="loadImages">Fetch New Images</button>
+
+  <div id="image-container"></div>
+
+  <script>
+    const button = document.getElementById("loadImages");
+    const container = document.getElementById("image-container");
+
+    button.addEventListener("click", () => {
+      container.innerHTML = "<p>Loading new images...</p>";
+
+      // Generate a random page number to get different images each time
+      const randomPage = Math.floor(Math.random() * 100) + 1;
+
+      fetch(`https://picsum.photos/v2/list?page=${randomPage}&limit=6`)
+        .then(response => response.json())
+        .then(data => {
+          container.innerHTML = "";
+          data.forEach(photo => {
+            const img = document.createElement("img");
+            img.src = `${photo.download_url}?random=${Math.random()}`; // ensure unique images
+            img.alt = "Random";
+            container.appendChild(img);
+          });
+        })
+        .catch(err => {
+          container.innerHTML = `<p style="color:red;">Error loading images: ${err.message}</p>`;
+        });
+    });
+  </script>
+</body>
+</html>

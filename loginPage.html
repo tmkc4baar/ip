@@ -1,0 +1,50 @@
+<!-- Login page using html  -->
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+</head>
+<body>
+  <main>
+    <h1>Login</h1>
+
+    <!-- The form uses POST and a placeholder action.
+         Replace action="#" with your server endpoint when ready. -->
+    <form action="#" method="post" autocomplete="on" novalidate>
+      <div>
+        <label for="userid">UserID</label><br />
+        <input
+          id="userid"
+          name="userid"
+          type="text"
+          placeholder="Enter your user id"
+          required
+          autocomplete="username"
+          autofocus
+        />
+      </div>
+
+      <div style="margin-top:0.5rem;">
+        <label for="password">Password</label><br />
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Enter your password"
+          required
+          autocomplete="current-password"
+        />
+      </div>
+
+      <div style="margin-top:1rem;">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!-- banking system -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Banking Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    input, select, button {
+      margin: 8px;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Banking System (JavaScript)</h2>
+
+  <label>Transaction Type:</label>
+  <select id="transType">
+    <option value="deposit">Deposit</option>
+    <option value="withdraw">Withdraw</option>
+  </select><br>
+
+  <label>Enter Amount:</label>
+  <input type="number" id="amount" placeholder="Enter amount"><br>
+
+  <button onclick="performTransaction()">Submit</button>
+
+  <h3 id="balance">Current Balance: ₹0</h3>
+  <p id="message"></p>
+
+  <script>
+    let balance = 0;
+
+    function performTransaction() {
+      let type = document.getElementById("transType").value;
+      let amount = parseFloat(document.getElementById("amount").value);
+      let msg = document.getElementById("message");
+
+      if (isNaN(amount) || amount <= 0) {
+        msg.textContent = "⚠️ Please enter a valid amount.";
+        return;
+      }
+
+      if (type === "deposit") {
+        balance += amount;
+        msg.textContent = `✅ Deposited ₹${amount}`;
+      } else if (type === "withdraw") {
+        if (amount > balance) {
+          msg.textContent = "❌ Insufficient balance!";
+          return;
+        }
+        balance -= amount;
+        msg.textContent = `💸 Withdrawn ₹${amount}`;
+      }
+
+      document.getElementById("balance").textContent = "Current Balance: ₹" + balance;
+      document.getElementById("amount").value = "";
+    }
+  </script>
+</body>
+</html>

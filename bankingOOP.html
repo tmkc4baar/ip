@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Banking System (OOP - ES6)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f9fa;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 350px;
+      margin: auto;
+    }
+    input, select, button {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      width: 100%;
+      font-size: 16px;
+    }
+    #message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🏦 Banking System (OOP - ES6)</h2>
+
+    <label>Customer Name:</label>
+    <input type="text" id="custName" placeholder="Enter your name">
+
+    <label>Transaction Type:</label>
+    <select id="transType">
+      <option value="deposit">Deposit</option>
+      <option value="withdraw">Withdraw</option>
+    </select>
+
+    <label>Amount:</label>
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <button id="processBtn">Process Transaction</button>
+
+    <h3 id="balance">Current Balance: ₹0</h3>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // ES6 Class representing a Bank Account
+    class BankAccount {
+      constructor(customerName, balance = 0) {
+        this.customerName = customerName;
+        this.balance = balance;
+      }
+
+      deposit(amount) {
+        if (amount > 0) {
+          this.balance += amount;
+          return `✅ Deposited ₹${amount}`;
+        } else {
+          return "⚠️ Invalid deposit amount!";
+        }
+      }
+
+      withdraw(amount) {
+        if (amount <= 0) {
+          return "⚠️ Invalid withdrawal amount!";
+        } else if (amount > this.balance) {
+          return "❌ Insufficient balance!";
+        } else {
+          this.balance -= amount;
+          return `💸 Withdrawn ₹${amount}`;
+        }
+      }
+
+      getBalance() {
+        return this.balance;
+      }
+    }
+
+    // Handle UI interactions
+    const processBtn = document.getElementById("processBtn");
+    const message = document.getElementById("message");
+    const balanceText = document.getElementById("balance");
+
+    let account = null; // will store user's BankAccount object
+
+    processBtn.addEventListener("click", () => {
+      const name = document.getElementById("custName").value.trim();
+      const type = document.getElementById("transType").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+
+      if (!name) {
+        message.textContent = "⚠️ Please enter customer name!";
+        return;
+      }
+
+      if (!account) {
+        // Create new account when user enters name first time
+        account = new BankAccount(name);
+        message.textContent = `👤 Account created for ${name}`;
+      }
+
+      if (isNaN(amount) || amount <= 0) {
+        message.textContent = "⚠️ Please enter a valid amount!";
+        return;
+      }
+
+      // Perform transaction
+      let resultMsg;
+      if (type === "deposit") {
+        resultMsg = account.deposit(amount);
+      } else {
+        resultMsg = account.withdraw(amount);
+      }
+
+      // Update UI
+      message.textContent = resultMsg;
+      balanceText.textContent = `Current Balance: ₹${account.getBalance()}`;
+      document.getElementById("amount").value = "";
+    });
+  </script>
+</body>
+</html>
